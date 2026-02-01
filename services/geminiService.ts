@@ -1,9 +1,10 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import { MatchData, AnalysisReport, GamePhase } from "../types";
 
 export const generateTacticalReport = async (matchData: MatchData): Promise<AnalysisReport> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  // Utilisation de import.meta.env pour Vite au lieu de process.env
+  const apiKey = (import.meta as any).env.VITE_GEMINI_API_KEY || (import.meta as any).env.VITE_API_KEY;
+  const ai = new GoogleGenAI({ apiKey: apiKey });
   
   const durationMin = Math.floor(matchData.gameDuration / 60);
   let currentPhase: GamePhase = 'EARLY';

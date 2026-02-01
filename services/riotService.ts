@@ -13,9 +13,13 @@ const getMetaRole = (champName: string, spells: number[]): string => {
 };
 
 export const fetchLiveMatch = async (gameName: string, tagline: string, region: RiotRegion): Promise<MatchData> => {
-  // Clé API Riot mise à jour selon la dernière configuration fournie
-  const apiKey = "RGAPI-0e3a57e6-990e-4df2-8b2e-409ff5761ac2"; 
+  // Utilisation de import.meta.env conformément aux standards Vite pour le déploiement
+  const apiKey = (import.meta as any).env.VITE_RIOT_API_KEY; 
   
+  if (!apiKey) {
+    throw new Error("VITE_RIOT_API_KEY est manquante dans les variables d'environnement.");
+  }
+
   const routing = (['euw1', 'eun1'].includes(region)) ? 'europe' : (['na1', 'br1'].includes(region) ? 'americas' : 'asia');
 
   try {
